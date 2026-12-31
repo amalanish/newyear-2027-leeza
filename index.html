@@ -1,0 +1,327 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Happy New Year 2027, Paavam leeza 🌸</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link
+    href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:ital,wght@0,400;0,500;0,600;1,400&family=Great+Vibes&family=Plus+Jakarta+Sans:wght@300;400;500&display=swap"
+    rel="stylesheet"
+  />
+  <link rel="stylesheet" href="styles.css" />
+</head>
+<body>
+  <!-- Multi-layered starry sky canvas for stars, fireworks, sparks, and drifting petals/embers -->
+  <canvas id="skyCanvas" aria-hidden="true"></canvas>
+
+  <!-- Subtle atmospheric crescent moon & animated full moon (on portrait page) -->
+  <div id="moonLayer" class="moon-layer" aria-hidden="true">
+    <div class="moon crescent-moon"></div>
+
+    <!-- Cute glowing full moon with a clear face & 'tap me' highlight after 36s of the portrait song -->
+    <button
+      id="moonTapBtn"
+      class="full-moon-character"
+      type="button"
+      aria-label="Tap the glowing moon"
+      title="Tap the moon"
+    >
+      <span class="moon-shine-ring" aria-hidden="true"></span>
+      <svg class="full-moon-svg" viewBox="0 0 180 120" xmlns="http://www.w3.org/2000/svg">
+        <defs>
+          <radialGradient id="fullMoonGrad" cx="42%" cy="38%" r="58%">
+            <stop offset="0%" stop-color="#fffdf4" />
+            <stop offset="55%" stop-color="#fff0c6" />
+            <stop offset="88%" stop-color="#f2cf88" />
+            <stop offset="100%" stop-color="#dfb267" />
+          </radialGradient>
+          <radialGradient id="moonHaloGrad" cx="50%" cy="50%" r="50%">
+            <stop offset="0%" stop-color="rgba(255, 236, 185, 0.52)" />
+            <stop offset="55%" stop-color="rgba(255, 222, 160, 0.16)" />
+            <stop offset="100%" stop-color="rgba(255, 222, 160, 0)" />
+          </radialGradient>
+          <radialGradient id="cheekGrad" cx="50%" cy="50%" r="50%">
+            <stop offset="0%" stop-color="rgba(247, 152, 178, 0.65)" />
+            <stop offset="100%" stop-color="rgba(247, 152, 178, 0)" />
+          </radialGradient>
+        </defs>
+
+        <!-- Soft luminous halo behind full moon -->
+        <circle cx="118" cy="58" r="56" fill="url(#moonHaloGrad)" />
+
+        <!-- Full Moon Sphere -->
+        <circle cx="118" cy="58" r="39" fill="url(#fullMoonGrad)" />
+
+        <!-- Gentle crater shadows for realistic moon charm -->
+        <circle cx="101" cy="40" r="4.8" fill="rgba(202, 160, 92, 0.16)" />
+        <circle cx="139" cy="42" r="3.4" fill="rgba(202, 160, 92, 0.14)" />
+        <circle cx="132" cy="76" r="5.2" fill="rgba(202, 160, 92, 0.14)" />
+        <circle cx="100" cy="74" r="2.8" fill="rgba(202, 160, 92, 0.12)" />
+
+        <!-- Clear, warm, friendly moon face -->
+        <g class="moon-face">
+          <!-- Rosy cheeks -->
+          <ellipse cx="101" cy="63" rx="6.5" ry="4" fill="url(#cheekGrad)" />
+          <ellipse cx="135" cy="63" rx="6.5" ry="4" fill="url(#cheekGrad)" />
+
+          <!-- Soft eyebrows -->
+          <path d="M100,45 Q105,42 110,45" fill="none" stroke="#8a6234" stroke-width="1.8" stroke-linecap="round" />
+          <path d="M126,45 Q131,42 136,45" fill="none" stroke="#8a6234" stroke-width="1.8" stroke-linecap="round" />
+
+          <!-- Expressive eyes (with subtle blink animation) -->
+          <g class="moon-eyes">
+            <ellipse cx="105" cy="54" rx="3.8" ry="4.4" fill="#46311d" />
+            <circle cx="106.4" cy="52.4" r="1.4" fill="#ffffff" />
+            <ellipse cx="131" cy="54" rx="3.8" ry="4.4" fill="#46311d" />
+            <circle cx="132.4" cy="52.4" r="1.4" fill="#ffffff" />
+          </g>
+
+          <!-- Sweet gentle smile -->
+          <path
+            d="M110,66 Q118,74 126,66"
+            fill="none"
+            stroke="#6b4722"
+            stroke-width="2.4"
+            stroke-linecap="round"
+          />
+        </g>
+
+        <!-- Moon's RIGHT hand (on the left side of screen) gracefully waving -->
+        <g class="moon-right-arm">
+          <path
+            d="M84,64 C70,66 58,61 46,56"
+            fill="none"
+            stroke="#fae2aa"
+            stroke-width="6.8"
+            stroke-linecap="round"
+          />
+          <!-- Open waving hand -->
+          <circle cx="44" cy="55" r="5.6" fill="#fff0c6" />
+          <!-- Index finger gently raised -->
+          <line x1="42" y1="54" x2="26" y2="49" stroke="#fff4d4" stroke-width="4.6" stroke-linecap="round" />
+          <!-- Tiny folded thumb -->
+          <line x1="45" y1="51" x2="41" y2="45" stroke="#fae2aa" stroke-width="3.6" stroke-linecap="round" />
+        </g>
+      </svg>
+      <span class="moon-tap-label" aria-hidden="true">tap me</span>
+    </button>
+  </div>
+  <div class="horizon-glow" aria-hidden="true"></div>
+  <div class="hills-layer" aria-hidden="true">
+    <svg viewBox="0 0 1440 220" preserveAspectRatio="none" xmlns="http://www.w3.org/2000/svg">
+      <path
+        d="M0,165 C180,120 340,185 560,145 C780,105 980,175 1200,130 C1320,108 1390,125 1440,115 L1440,220 L0,220 Z"
+        fill="rgba(7, 8, 22, 0.72)"
+      />
+      <path
+        d="M0,185 C220,155 420,200 690,168 C940,138 1180,192 1440,155 L1440,220 L0,220 Z"
+        fill="#04050e"
+      />
+    </svg>
+  </div>
+
+  <!-- Discreet sound toggle in top-right -->
+  <button id="soundToggle" class="sound-btn" type="button" aria-label="Toggle sound" title="Toggle sound">
+    <span id="soundIcon" class="sound-icon" aria-hidden="true">🔊</span>
+    <span id="soundLabel" class="sound-label">Sound on</span>
+  </button>
+
+  <!-- Main stage -->
+  <main class="stage">
+    <!-- Welcome Overlay (before countdown starts) -->
+    <section id="welcomeStage" class="welcome-stage" aria-live="polite">
+      <p class="welcome-eyebrow">✦ &nbsp; a quiet New Year surprise &nbsp; ✦</p>
+      <button id="startSurpriseBtn" class="welcome-btn" type="button">
+        <span class="welcome-btn-title">Welcome, Leeza</span>
+        <span class="welcome-btn-sub">Tap to open your surprise ✨</span>
+      </button>
+    </section>
+
+    <!-- Countdown Overlay (5 -> 1) -->
+    <section id="countdownStage" class="countdown-stage" aria-live="polite" hidden>
+      <p class="countdown-kicker">A little surprise for you, Leeza</p>
+      <div class="countdown-ring-wrap">
+        <svg class="countdown-ring" viewBox="0 0 220 220" aria-hidden="true">
+          <defs>
+            <linearGradient id="ringGrad" x1="0%" y1="0%" x2="100%" y2="100%">
+              <stop offset="0%" stop-color="#ffe7a3" />
+              <stop offset="50%" stop-color="#f7b2c4" />
+              <stop offset="100%" stop-color="#e7c27d" />
+            </linearGradient>
+          </defs>
+          <circle class="ring-track" cx="110" cy="110" r="96" />
+          <circle id="ringProgress" class="ring-progress" cx="110" cy="110" r="96" stroke="url(#ringGrad)" />
+        </svg>
+        <div id="countdownNumber" class="countdown-number">5</div>
+      </div>
+      <p class="countdown-hint">Watch the sky…</p>
+    </section>
+
+    <!-- Celebration Reveal (appears right after the rocket bursts) -->
+    <section id="celebrationStage" class="celebration-stage" aria-live="polite" hidden>
+      <div class="greeting-card">
+        <p class="eyebrow">✦ &nbsp; as the midnight sky lights up &nbsp; ✦</p>
+        <h1 class="headline">
+          <span class="headline-top">Happy New Year</span>
+          <span class="headline-year">2027</span>
+          <span class="headline-name">Paavam leeza <span class="name-emoji" aria-hidden="true">🌸</span></span>
+        </h1>
+      </div>
+    </section>
+
+    <!-- Sky-Cracker Portrait Caption Overlay -->
+    <section id="portraitStage" class="portrait-stage" aria-live="polite" hidden>
+      <!-- Ambient realistic star beside the moon (visible ONLY on this page, tap me moved to the moon) -->
+      <div id="moonStarBtn" class="moon-star-btn ambient-star" aria-hidden="true">
+        <span class="star-halo" aria-hidden="true"></span>
+        <svg class="star-svg" viewBox="0 0 120 120" aria-hidden="true">
+          <defs>
+            <radialGradient id="starCoreGrad" cx="50%" cy="50%" r="50%">
+              <stop offset="0%" stop-color="#ffffff" />
+              <stop offset="28%" stop-color="#fff4cf" />
+              <stop offset="60%" stop-color="rgba(255, 224, 168, 0.35)" />
+              <stop offset="100%" stop-color="rgba(255, 210, 150, 0)" />
+            </radialGradient>
+            <linearGradient id="spikeH" x1="0%" y1="50%" x2="100%" y2="50%">
+              <stop offset="0%" stop-color="rgba(255,244,214,0)" />
+              <stop offset="42%" stop-color="rgba(255,244,214,0.68)" />
+              <stop offset="50%" stop-color="rgba(255,255,255,1)" />
+              <stop offset="58%" stop-color="rgba(255,244,214,0.68)" />
+              <stop offset="100%" stop-color="rgba(255,244,214,0)" />
+            </linearGradient>
+            <linearGradient id="spikeV" x1="50%" y1="0%" x2="50%" y2="100%">
+              <stop offset="0%" stop-color="rgba(255,244,214,0)" />
+              <stop offset="42%" stop-color="rgba(255,244,214,0.68)" />
+              <stop offset="50%" stop-color="rgba(255,255,255,1)" />
+              <stop offset="58%" stop-color="rgba(255,244,214,0.68)" />
+              <stop offset="100%" stop-color="rgba(255,244,214,0)" />
+            </linearGradient>
+          </defs>
+          <!-- Soft atmospheric glow -->
+          <circle cx="60" cy="60" r="38" fill="url(#starCoreGrad)" />
+          <!-- Diagonal subtle diffraction spikes -->
+          <g transform="rotate(45 60 60)" opacity="0.58">
+            <rect x="24" y="58.9" width="72" height="2.2" rx="1.1" fill="url(#spikeH)" />
+            <rect x="58.9" y="24" width="2.2" height="72" rx="1.1" fill="url(#spikeV)" />
+          </g>
+          <!-- Primary crisp diffraction spikes -->
+          <rect x="4" y="58.5" width="112" height="3" rx="1.5" fill="url(#spikeH)" />
+          <rect x="58.5" y="4" width="3" height="112" rx="1.5" fill="url(#spikeV)" />
+          <!-- Bright star core -->
+          <circle cx="60" cy="60" r="6.8" fill="#fffdf6" />
+        </svg>
+      </div>
+
+      <div class="portrait-caption">
+        <p class="portrait-eyebrow">✦ &nbsp; a star from Earth, shining in the sky &nbsp; ✦</p>
+        <p class="portrait-line">Every spark shines a little brighter when it's you, Leeza.</p>
+        <div class="actions portrait-actions">
+          <button id="backGreetingBtn" class="btn btn-ghost" type="button">
+            <span>Back to 2027</span>
+          </button>
+          <button id="portraitReplayBtn" class="btn btn-ghost" type="button">
+            <span>Replay</span>
+            <span aria-hidden="true">↻</span>
+          </button>
+        </div>
+      </div>
+    </section>
+  </main>
+
+  <!-- News for Leeza Modal -->
+  <div id="letterModal" class="modal-backdrop" hidden role="dialog" aria-modal="true" aria-labelledby="letterTitle">
+    <div class="letter-card star-card">
+      <button id="closeLetterBtn" class="modal-close" type="button" aria-label="Close news">×</button>
+      <p class="letter-date">✦ &nbsp; Breaking News · 2027 &nbsp; ✦</p>
+      <h2 id="letterTitle" class="letter-title">News for Leeza ✨</h2>
+      <ul class="star-list">
+        <li>
+          <span class="star-bullet" aria-hidden="true">🚗</span>
+          <span><strong>1)</strong> Edeecha car keetee… so happy ayelaa! Ini njan busilum bus stopilum varulaa — <em>santhosham ayeelaa!</em> 😂</span>
+        </li>
+        <li>
+          <span class="star-bullet" aria-hidden="true">😅</span>
+          <span><strong>2)</strong> Njan ennum wish parayunapolaa… njan kurachu <em>gaathee peedechu kettoo!</em> 😂</span>
+        </li>
+      </ul>
+      <div class="star-audio-row">
+        <button id="importantMsgBtn" class="btn btn-primary song-pill" type="button">
+          <span>Important message for Leeza</span>
+          <span aria-hidden="true">👀</span>
+        </button>
+      </div>
+      <p class="letter-sign">
+        News kayeenju… athraa olu eppom! 😄<br />
+        <span>Happy New Year 2027 ✨</span>
+      </p>
+    </div>
+  </div>
+
+  <!-- Important Message Modal (playful kidding popup inside News for Leeza) -->
+  <div id="importantModal" class="modal-backdrop" hidden role="dialog" aria-modal="true" aria-labelledby="importantModalTitle">
+    <div class="letter-card star-card">
+      <button id="closeImportantModalBtn" class="modal-close" type="button" aria-label="Close important message">×</button>
+      <p class="letter-date">✦ &nbsp; Very Important Message &nbsp; ✦</p>
+      <h2 id="importantModalTitle" class="letter-title">Important for Leeza 👀</h2>
+      <ul class="star-list">
+        <li>
+          <span class="star-bullet" aria-hidden="true">😜</span>
+          <span><em>Valiyaa jaada vendaa… athraa sundaree onnum alaa!</em> 😂</span>
+        </li>
+      </ul>
+      <p class="letter-sign">
+        Just kidding… or maybe not! 😄<br />
+        <span>Happy New Year 2027 🌸</span>
+      </p>
+    </div>
+  </div>
+
+  <!-- Star Wish Modal (opened by clicking the glowing star beside the moon) -->
+  <div id="starModal" class="modal-backdrop" hidden role="dialog" aria-modal="true" aria-labelledby="starModalTitle">
+    <div class="letter-card star-card">
+      <button id="closeStarModalBtn" class="modal-close" type="button" aria-label="Close star message">×</button>
+      <p class="letter-date">✦ &nbsp; A little secret from the star &nbsp; ✦</p>
+      <h2 id="starModalTitle" class="letter-title">For you, Leeza ✨</h2>
+      <ul class="star-list">
+        <li>
+          <span class="star-bullet" aria-hidden="true">😁</span>
+          <span>Always smile like this 😁 — that bright, toothy smile is honestly the prettiest light under this sky.</span>
+        </li>
+        <li>
+          <span class="star-bullet" aria-hidden="true">✦</span>
+          <span>I truly think you're the one and only good girl in the world — <em>sathyam</em>.</span>
+        </li>
+        <li>
+          <span class="star-bullet" aria-hidden="true">🤪</span>
+          <span>I think <em>enik vaataayee</em>… seriously, side-effects of knowing someone like you! 😂</span>
+        </li>
+        <li>
+          <span class="star-bullet" aria-hidden="true">💛</span>
+          <span>Oru cut-aa chaithaa pavathaa paste chaithudaa — genuinely <em>paavam</em> aanu, and that's what makes you so special.</span>
+        </li>
+      </ul>
+      <div class="star-audio-row star-audio-stack">
+        <button id="newsForLeezaBtn" class="btn btn-primary song-pill" type="button">
+          <span>News for Leeza</span>
+          <span aria-hidden="true">💌</span>
+        </button>
+        <button id="toggleSongBtn" class="btn btn-ghost song-pill" type="button">
+          <span id="songStatusIcon" aria-hidden="true">♫</span>
+          <span id="songStatusText">Playing: Star Song</span>
+        </button>
+      </div>
+      <button id="starScrollBtn" class="modal-scroll-btn" type="button" hidden aria-label="Scroll to see more">
+        <span id="starScrollText">Scroll down</span>
+        <span id="starScrollIcon" aria-hidden="true">↓</span>
+      </button>
+    </div>
+  </div>
+
+  <audio id="portraitAudio" src="portrait-song.mp4" preload="auto" loop></audio>
+  <audio id="ridhimaAudio" src="star-song.mp3" preload="auto" loop></audio>
+
+  <script src="script.js"></script>
+</body>
+</html>
